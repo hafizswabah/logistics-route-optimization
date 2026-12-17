@@ -4,11 +4,13 @@
   "private": true,
   "type": "module",
   "scripts": {
-  "dev": "nodemon src/server.js",
-  "start": "node src/server.js",
-  "test": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --runInBand",
-  "test:watch": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --watch"
-},
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js",
+    "test": "jest --runInBand",
+    "test:watch": "jest --watch",
+    "create-admin": "node scripts/createAdmin.js",
+    "migrate:route-metrics": "node scripts/backfillRouteMetrics.js"
+  },
   "dependencies": {
     "bcryptjs": "^2.4.3",
     "bullmq": "^5.12.0",
@@ -30,5 +32,8 @@
     "nodemon": "^3.1.4",
     "supertest": "^7.0.0"
   },
-  "jest": { "testEnvironment": "node", "transform": {} }
+  "jest": {
+    "testEnvironment": "node",
+    "transform": {}
+  }
 }
